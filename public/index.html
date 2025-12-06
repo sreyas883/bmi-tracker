@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart BMI & Health Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="shell">
+      <!-- Brand / Top -->
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-text">BMI Studio</span>
+        </div>
+      </header>
+
+      <!-- Main card -->
+      <main class="screen-container">
+        <!-- WELCOME SCREEN -->
+        <section id="screen-welcome" class="screen screen-welcome">
+          <div class="welcome-left">
+            <p class="eyebrow"></p>
+            <h1>Smart BMI &amp; Health Tracker</h1>
+            <p class="lead">
+              A calm space to check your BMI, understand your range, and get
+              gentle, actionable guidance.
+            </p>
+
+            <form id="welcome-form" class="welcome-form">
+              <label class="welcome-label" for="display-name">
+                What should I call you?
+              </label>
+              <input
+                id="display-name"
+                class="welcome-input"
+                type="text"
+                placeholder="Enter your name"
+              />
+                <p id="name-error" class="input-error hidden">
+    Please enter your name to continue
+  </p>
+              <button type="submit" class="primary-btn">
+                Continue
+              </button>
+              <p class="tiny-note">
+                We won’t store anything. It’s just to personalize your space.
+              </p>
+            </form>
+          </div>
+
+          <div class="welcome-right">
+            <div class="welcome-card">
+              <p class="eyebrow">Why this matters</p>
+              <h2>Designed for gentle, balanced check-ins</h2>
+              <p>
+                Smart BMI is a simple step to feel more in tune with your body’s
+                current state.
+              </p>
+              <ul>
+                <li>Light, distraction-free design for mindful check-ins.</li>
+                <li>
+                  Clear ranges to understand where you are today, not who you
+                  are.
+                </li>
+                <li>
+                  Intuitive visuals that make trends easier to notice over time.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- BMI SCREEN -->
+        <section id="screen-bmi" class="screen screen-bmi hidden">
+          <div class="bmi-layout">
+            <!-- Left: form + result -->
+            <section class="bmi-panel">
+              <header class="bmi-header">
+                <p class="eyebrow">Tracker</p>
+                <h2>
+                  Welcome <span id="user-name-display">friend</span>
+                </h2>
+                <p class="sub">
+                  Enter your details to calculate your BMI and see where you
+                  stand today.
+                </p>
+              </header>
+
+              <form id="bmi-form" class="bmi-form">
+                <div class="field-row">
+                  <div class="field">
+                    <label for="height">Height (cm)</label>
+                    <input
+                      id="height"
+                      type="number"
+                      min="80"
+                      max="250"
+                      step="0.1"
+                      placeholder="e.g. 167"
+                      required
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="weight">Weight (kg)</label>
+                    <input
+                      id="weight"
+                      type="number"
+                      min="20"
+                      max="250"
+                      step="0.1"
+                      placeholder="e.g. 64"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="age">
+                    Age <span class="optional">(optional)</span>
+                  </label>
+                  <input
+                    id="age"
+                    type="number"
+                    min="5"
+                    max="120"
+                    placeholder="e.g. 22"
+                  />
+                </div>
+
+                <div class="actions-row">
+                  <button type="submit" class="primary-btn">
+                    Calculate BMI
+                  </button>
+                  <button type="button" id="reset-btn" class="ghost-btn">
+                    Reset
+                  </button>
+                  <button type="button" id="back-btn" class="ghost-btn">
+                    Back to intro
+                  </button>
+                </div>
+              </form>
+
+              <!-- RESULT CARD -->
+              <section id="result-card" class="result hidden">
+                <div class="result-top">
+                  <div>
+                    <p class="eyebrow">Your result</p>
+                    <h3 id="bmi-number">22.4</h3>
+                    <div id="bmi-pill" class="pill pill-normal">
+                      Normal range
+                    </div>
+                  </div>
+                  <div class="result-label">
+                    <span id="bmi-category">Normal</span> •
+                    <span id="bmi-range">18.5 – 24.9</span>
+                  </div>
+                </div>
+
+                <p id="bmi-message" class="result-message">
+                  You’re currently in the normal BMI range. Keep focusing on
+                  balanced meals, regular movement, and enough sleep.
+                </p>
+              </section>
+            </section>
+
+            <!-- Right: info panel -->
+            <aside class="info-panel">
+              <h3>How BMI is interpreted</h3>
+              <ul class="ranges-list">
+                <li id="range-under">
+                  <span class="pill pill-under">Underweight</span>
+                  <span class="range-text">&lt; 18.5</span>
+                </li>
+                <li id="range-normal">
+                  <span class="pill pill-normal">Normal</span>
+                  <span class="range-text">18.5 – 24.9</span>
+                </li>
+                <li id="range-over">
+                  <span class="pill pill-over">Overweight</span>
+                  <span class="range-text">25 – 29.9</span>
+                </li>
+                <li id="range-obese">
+                  <span class="pill pill-obese">Obese</span>
+                  <span class="range-text">≥ 30</span>
+                </li>
+              </ul>
+
+              <p class="info-note">
+                BMI is a general indicator and doesn’t capture everything about
+                health. For a complete picture, talk to a healthcare
+                professional.
+              </p>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
